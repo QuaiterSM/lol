@@ -1,0 +1,58 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Create GUI
+local gui = Instance.new("ScreenGui")
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 250, 0, 130)
+frame.Position = UDim2.new(0.3, 0, 0.7, 0)
+frame.BackgroundColor3 = Color3.fromRGB(120, 120, 120)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+-- TextBox (top)
+local speedBox = Instance.new("TextBox")
+speedBox.Size = UDim2.new(0, 200, 0, 40)
+speedBox.Position = UDim2.new(0.5, -100, 0, 10)
+speedBox.PlaceholderText = "Type WalkSpeed"
+speedBox.ClearTextOnFocus = false
+speedBox.Text = ""
+speedBox.TextScaled = true
+speedBox.Parent = frame
+
+-- Apply Button (middle)
+local applyBtn = Instance.new("TextButton")
+applyBtn.Size = UDim2.new(0, 200, 0, 40)
+applyBtn.Position = UDim2.new(0.5, -100, 0, 60)
+applyBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 200)
+applyBtn.TextColor3 = Color3.new(1,1,1)
+applyBtn.Text = "Apply WalkSpeed"
+applyBtn.TextScaled = true
+applyBtn.Parent = frame
+
+-- TextLabel (bottom)
+local credit = Instance.new("TextLabel")
+credit.Size = UDim2.new(1,0,0,30)
+credit.Position = UDim2.new(0,0,0,105)
+credit.BackgroundTransparency = 1
+credit.TextColor3 = Color3.new(1,1,1)
+credit.TextScaled = true
+credit.Text = "made by QuaiterSM"
+credit.Parent = frame
+
+-- Apply WalkSpeed logic
+applyBtn.MouseButton1Click:Connect(function()
+	local char = player.Character
+	if not char then return end
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	if not hum then return end
+	local speed = tonumber(speedBox.Text)
+	if speed and speed > 0 then
+		hum.WalkSpeed = speed
+	end
+end)
